@@ -1,0 +1,129 @@
+### Register user
+POST http://localhost:8000/api/auth/register
+Content-Type: application/json
+
+{
+  "login": "testuser",
+  "password": "password123",
+  "password_confirm": "password123"
+}
+
+> {%
+  client.global.set("token", response.body.token);
+%}
+
+###
+
+### Login
+POST http://localhost:8000/api/auth/login
+Content-Type: application/json
+
+{
+  "login": "testuser",
+  "password": "password123"
+}
+
+> {%
+  client.global.set("token", response.body.token);
+%}
+
+###
+
+### Get all users
+GET http://localhost:8000/api/users
+Authorization: Bearer {{token}}
+
+###
+
+### Grant access to user with id=2
+POST http://localhost:8000/api/users/access
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "user_id": 2
+}
+
+###
+
+### Get my books
+GET http://localhost:8000/api/books
+Authorization: Bearer {{token}}
+
+###
+
+### Create book
+POST http://localhost:8000/api/books
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Мастер и Маргарита",
+  "content": "Однажды весною, в час небывало жаркого заката, в Москве..."
+}
+
+> {%
+  client.global.set("book_id", response.body.book.id);
+%}
+
+###
+
+### Open book
+GET http://localhost:8000/api/books/{{book_id}}
+Authorization: Bearer {{token}}
+
+###
+
+### Update book
+PUT http://localhost:8000/api/books/{{book_id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Мастер и Маргарита (обновлено)",
+  "content": "Новый текст книги..."
+}
+
+###
+
+### Delete book (soft delete)
+DELETE http://localhost:8000/api/books/{{book_id}}
+Authorization: Bearer {{token}}
+
+###
+
+### Restore book
+POST http://localhost:8000/api/books/{{book_id}}/restore
+Authorization: Bearer {{token}}
+
+###
+
+### Get books of another user (must have access)
+GET http://localhost:8000/api/users/2/books
+Authorization: Bearer {{token}}
+
+###
+
+### Search books via Google Books
+GET http://localhost:8000/api/search?q=harry+potter&source=google
+Authorization: Bearer {{token}}
+
+###
+
+### Поиск книг
+GET http://localhost:8000/api/search?q=бизнес&source=mif
+Authorization: Bearer {{token}}
+
+###
+
+### Сохранение книг
+POST http://localhost:8000/api/books/found
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Найденная книга",
+  "description": "Описание книги или https://books.google.com/..."
+}
+
+###
