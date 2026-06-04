@@ -46,39 +46,27 @@ library-api/
 
 ## Быстрый старт
 
-### 1. Настрой подключение к БД
-
-Открой файл `config/database.php` и укажи свои данные:
+### 1.подключение к БД
 
 ```php
 return [
     'host'     => 'localhost',
     'port'     => '3306',
     'dbname'   => 'library_api',
-    'user'     => 'root',    // ← твой пользователь MySQL
-    'password' => '',        // ← твой пароль MySQL
+    'user'     => 'root', 
+    'password' => '',
 ];
 ```
 
-### 2. Запусти миграции (создаст БД и таблицы)
+### 2. Запуск миграции (создаст БД и таблицы)
 
-Открой терминал в папке проекта и выполни:
 
 ```bash
 php migrate.php
 ```
 
-Увидишь:
-```
-Connected to MySQL.
-Database `library_api` ready.
-Applied: 001_create_users_table.sql
-Applied: 002_create_books_table.sql
-Applied: 003_create_library_access_table.sql
-All migrations completed successfully!
-```
 
-### 3. Запусти PHP-сервер
+### 3. Запуск PHP-сервер
 
 ```bash
 php -S localhost:8000 -t public
@@ -86,14 +74,6 @@ php -S localhost:8000 -t public
 
 > API доступно по адресу: `http://localhost:8000`
 
----
-
-## Запуск через IntelliJ IDEA
-
-1. Откройте папку `library-api` в IDEA (File → Open)
-2. Открой терминал внутри IDEA (View → Tool Windows → Terminal)
-3. Выполни сначала `php migrate.php`, затем `php -S localhost:8000 -t public`
-4. Тестируй через встроенный HTTP-клиент IDEA или Postman
 
 ---
 
@@ -253,4 +233,4 @@ library_access
 
 - PHP 8.2+
 - MySQL 8+
-- Расширения PHP: `pdo`, `pdo_mysql`, `json` (входят в стандартную поставку)
+- Расширения PHP: `pdo`, `pdo_mysql`, `json`
